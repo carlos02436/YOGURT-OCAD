@@ -220,7 +220,14 @@
             </div>
         </div>
 
-        <button type="button" class="btn-subir" aria-label="Volver arriba"><i class="bi bi-arrow-up"></i></button>
+        <button type="button" class="btn-subir" aria-label="Volver arriba">
+            <svg class="btn-subir-anillo" viewBox="0 0 56 56" aria-hidden="true" focusable="false">
+                <circle class="pista" cx="28" cy="28" r="25"></circle>
+                <circle class="progreso" cx="28" cy="28" r="25" pathLength="100"></circle>
+            </svg>
+            <span class="btn-subir-icono" aria-hidden="true"><i class="bi bi-arrow-up"></i><i class="bi bi-arrow-up"></i></span>
+            <span class="btn-subir-texto">Subir</span>
+        </button>
         <div class="toasts" id="toasts" aria-live="polite"></div>`;
     }
 
@@ -430,12 +437,26 @@
     function initScroll() {
         const header = document.getElementById('site-header');
         const up = document.querySelector('.btn-subir');
+        let frame = null;
         const onScroll = () => {
-            const y = window.scrollY;
-            header.classList.toggle('is-compact', y > 24);
-            up?.classList.toggle('is-visible', y > 600);
+            if (frame) return;
+            frame = requestAnimationFrame(() => {
+                frame = null;
+                const y = window.scrollY;
+                const max = document.documentElement.scrollHeight - window.innerHeight;
+                header.classList.toggle('is-compact', y > 24);
+                if (up) {
+                    up.classList.toggle('is-visible', y > 500);
+                    // Anillo de progreso: cuánto de la página se ha recorrido (0–100)
+                    const pct = max > 0 ? Math.min(100, Math.round((y / max) * 100)) : 0;
+                    up.style.setProperty('--progreso', pct);
+                    up.classList.toggle('al-final', pct >= 99);
+                    up.setAttribute('aria-label', `Volver arriba (has recorrido el ${pct} % de la página)`);
+                }
+            });
         };
         window.addEventListener('scroll', onScroll, { passive: true });
+        window.addEventListener('resize', onScroll, { passive: true });
         onScroll();
         up?.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
     }

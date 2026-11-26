@@ -135,8 +135,46 @@
 
         /** Añade al carrito. La confirmación visual es el contador del header
          *  (rebota) y el botón "Añadido" de la tarjeta; sin aviso emergente. */
-        addToCart(producto, cantidad = 1) {
+        addToCart(producto, cantidad = 1, origen = null) {
             O.cart.add(producto, cantidad);
+            if (origen) this.flyToCart(origen, producto);
+        },
+
+        /** Animación: una burbuja del sabor vuela desde el botón hasta el carrito del header. */
+        flyToCart(origen, producto) {
+            const destino = document.querySelector('[data-open-cart]');
+            if (!origen || !destino || O.utils.prefersReducedMotion() || !origen.animate) return;
+
+            const a = origen.getBoundingClientRect();
+            const b = destino.getBoundingClientRect();
+            if (!a.width || !b.width) return;
+
+            const size = 46;
+            const x0 = a.left + a.width / 2 - size / 2;
+            const y0 = a.top + a.height / 2 - size / 2;
+            const dx = b.left + b.width / 2 - size / 2 - x0;
+            const dy = b.top + b.height / 2 - size / 2 - y0;
+
+            const bubble = document.createElement('div');
+            bubble.className = 'vuelo-carrito';
+            bubble.setAttribute('aria-hidden', 'true');
+            bubble.style.cssText = O.catalog.style(producto) + `;left:${x0}px;top:${y0}px;width:${size}px;height:${size}px`;
+            document.body.appendChild(bubble);
+
+            // Trayectoria en arco: sube primero y luego cae sobre el carrito
+            const anim = bubble.animate([
+                { transform: 'translate(0, 0) scale(.6)', opacity: 0 },
+                { transform: `translate(${dx * 0.15}px, ${dy * 0.15 - 60}px) scale(1.1)`, opacity: 1, offset: 0.2 },
+                { transform: `translate(${dx * 0.6}px, ${dy * 0.6 - 90}px) scale(.85)`, opacity: 1, offset: 0.6 },
+                { transform: `translate(${dx}px, ${dy}px) scale(.3)`, opacity: .4 },
+            ], { duration: 750, easing: 'cubic-bezier(.45, 0, .25, 1)' });
+
+            anim.onfinish = () => {
+                bubble.remove();
+                destino.classList.remove('recibe');
+                void destino.offsetWidth;
+                destino.classList.add('recibe');
+            };
         },
 
         /** Ficha de producto con selector de cantidad. */
@@ -187,8 +225,8 @@
                 update();
             }));
 
-            el.querySelector('[data-add]').addEventListener('click', () => {
-                this.addToCart(p, qty);
+            el.querySelector('[data-add]').addEventListener('click', e => {
+                this.addToCart(p, qty, e.currentTarget);
                 modal.hide();
             });
 

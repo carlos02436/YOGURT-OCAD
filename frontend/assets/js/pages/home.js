@@ -29,7 +29,7 @@
                     <span class="etiqueta">${esc(p.presentacion)}</span>
                     <span class="ver"><i class="bi bi-arrows-angle-expand" aria-hidden="true"></i> Ver detalle</span>
                 </button>
-                <div class="producto-cuerpo" data-depth="30">
+                <div class="producto-cuerpo">
                     <div class="producto-titulo">
                         <h3>${esc(p.nombre)}</h3>
                         <span class="calificacion" aria-label="Calificación ${rating} de 5">
@@ -78,9 +78,11 @@
             const add = e.target.closest('[data-agregar]');
             if (add) {
                 const p = O.catalog.bySlug(add.dataset.agregar);
-                O.ui.addToCart(p, 1);
+                O.ui.addToCart(p, 1, add);
+                add.classList.remove('agregado');
+                void add.offsetWidth; // reinicia la animación si se pulsa seguido
                 add.classList.add('agregado');
-                add.innerHTML = '<i class="bi bi-check2"></i> Añadido';
+                add.innerHTML = '<i class="bi bi-check2" aria-hidden="true"></i> Añadido';
                 clearTimeout(add._t);
                 add._t = setTimeout(() => {
                     add.classList.remove('agregado');

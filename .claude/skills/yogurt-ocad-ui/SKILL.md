@@ -97,6 +97,10 @@ Nunca uses `z-index: 9999` sueltos: usa estas variables.
 - `data-parallax-stage` en el hero; capas con `data-depth` se mueven según su profundidad.
 - `data-reveal` solo en bloques principales.
 - Para contenido creado con JS, llama `Ocad.effects.refresh(contenedor)`.
+- **Nunca pongas `data-depth` (translateZ + preserve-3d) en un contenedor con botones o enlaces dentro.**
+  Chrome calcula mal el clic del ratón en esas capas: el `mousedown` cae en el elemento de atrás y el botón
+  "no funciona". La profundidad va solo en imágenes y decoración; el texto y los controles quedan planos.
+  Pruébalo con clics reales (CDP `Input.dispatchMouseEvent`), no con `element.click()`, que no lo detecta.
 - Se desactivan con `prefers-reduced-motion` y el tilt no corre en pantallas táctiles.
 
 ## Reglas de diseño

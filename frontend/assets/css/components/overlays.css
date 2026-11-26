@@ -420,3 +420,27 @@ body.modal-open .site-footer { filter: blur(3px); transition: filter .3s; }
 .offcanvas:focus-visible,
 .modal:focus,
 .modal:focus-visible { outline: none; }
+
+/* Burbuja que vuela al carrito al añadir un producto */
+.vuelo-carrito {
+    position: fixed;
+    z-index: var(--z-toast);
+    border-radius: 50%;
+    background-color: var(--sabor);
+    background-size: cover;
+    background-position: center;
+    border: 3px solid #fff;
+    box-shadow: 0 10px 24px -6px rgba(26, 22, 20, .45);
+    pointer-events: none;
+    will-change: transform, opacity;
+}
+
+/* El icono del carrito "recibe" el producto */
+@media (prefers-reduced-motion: no-preference) {
+    [data-open-cart].recibe { animation: carrito-recibe .5s var(--ease); }
+}
+
+@keyframes carrito-recibe {
+    30% { transform: scale(1.2) rotate(-10deg); background: var(--primario); color: #fff; border-color: var(--primario); }
+    65% { transform: scale(.95) rotate(4deg); }
+}

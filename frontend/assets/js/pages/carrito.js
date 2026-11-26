@@ -306,7 +306,7 @@
 
         el.sugerencias.addEventListener('click', e => {
             const b = e.target.closest('[data-sugerencia]');
-            if (b) O.ui.addToCart(O.catalog.bySlug(b.dataset.sugerencia), 1);
+            if (b) O.ui.addToCart(O.catalog.bySlug(b.dataset.sugerencia), 1, b);
         });
 
         el.form.addEventListener('input', e => {

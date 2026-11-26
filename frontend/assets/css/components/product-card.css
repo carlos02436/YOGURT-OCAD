@@ -105,7 +105,8 @@
     gap: .4rem;
     flex: 1;
     padding: .95rem .6rem .45rem;
-    transform-style: preserve-3d;
+    /* Plano a propósito: los botones dentro de capas 3D (translateZ + preserve-3d)
+       reciben mal los clics del ratón en Chrome. La profundidad va solo en la imagen. */
 }
 
 .producto-titulo {
@@ -198,3 +199,19 @@
 }
 
 [data-tilt].is-tilting::after { opacity: 1; }
+
+/* Estado "Añadido": caramelo del logo, distinto del verde normal, con un pequeño salto */
+.btn-agregar.agregado,
+.btn-agregar.agregado:hover {
+    background: var(--arequipe-2);
+    box-shadow: 0 8px 20px -8px rgba(132, 101, 63, .6);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .btn-agregar.agregado { animation: agregado-pop .45s var(--ease); }
+}
+
+@keyframes agregado-pop {
+    40% { transform: scale(1.12); }
+    70% { transform: scale(.96); }
+}
