@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="ocad-base" content="">
+    <title>Yogurt Ocad · Yogur artesanal con fruta de verdad</title>
+    <meta name="description"
+        content="Yogures artesanales hechos con leche fresca de productores de la región. Fresa, mora, melocotón, kumis, arequipe y mango por litro, con entrega a domicilio.">
+    <meta name="theme-color" content="#F7F2E9">
+    <meta name="color-scheme" content="light dark">
+    <!-- Tema claro/oscuro: se aplica antes de pintar para evitar parpadeos -->
+    <script>(function(){var d=document.documentElement,t;try{t=localStorage.getItem('ocad-tema')}catch(e){}if(t!=='claro'&&t!=='oscuro'){t=matchMedia('(prefers-color-scheme: dark)').matches?'oscuro':'claro'}d.setAttribute('data-theme',t);d.setAttribute('data-bs-theme',t==='oscuro'?'dark':'light')})();</script>
+    <link rel="icon" href="assets/img/logo.png">
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,400..700,100&family=Outfit:wght@400;500;600;700&display=swap">
+
+    <link rel="stylesheet" href="assets/css/main.css">
+    <link rel="stylesheet" href="assets/css/pages/home.css">
+</head>
+
+<body data-page="inicio">
+    <div id="layout-header"></div>
+    <script src="assets/js/core/config.js"></script>
+    <script src="assets/js/core/utils.js"></script>
+    <script src="assets/js/core/api.js"></script>
+    <script src="assets/js/core/catalog.js"></script>
+    <script src="assets/js/core/store.js"></script>
+    <script src="assets/js/core/ui.js"></script>
+    <script src="assets/js/core/effects3d.js"></script>
+    <script src="assets/js/core/layout.js"></script>
+
+    <main id="contenido" class="site-main">
+
+        <!-- ============ Hero 3D ============ -->
+        <section id="inicio" class="hero">
+            <div class="container">
+                <div class="row align-items-center g-5">
+                    <div class="col-lg-6 hero-texto">
+                        <h1>Yogur artesanal, espeso y con fruta de verdad.</h1>
+                        <p class="bajada">Lo hacemos en lotes pequeños con leche fresca de productores de la región.
+                            Pídelo por litro y te lo llevamos a casa.</p>
+                        <div class="d-flex flex-wrap gap-3">
+                            <a href="#sabores" class="btn btn-primario btn-lg">Ver sabores</a>
+                            <a href="#pedidos" class="btn btn-linea btn-lg">Cómo pedir</a>
+                        </div>
+                        <ul class="hero-datos">
+                            <li><i class="bi bi-droplet-half"></i> Leche fresca local</li>
+                            <li><i class="bi bi-flower1"></i> Sin conservantes</li>
+                            <li><i class="bi bi-truck"></i> Entrega a domicilio</li>
+                        </ul>
+                    </div>
+
+                    <div class="col-lg-6">
+                        <div class="escena" data-parallax-stage aria-hidden="true">
+                            <div class="capa gota gota-2" data-depth="10"></div>
+                            <div class="capa vaso" data-depth="20"><img src="assets/img/fresa.jpg" alt=""></div>
+                            <div class="capa gota gota-1" data-depth="70"></div>
+                            <div class="capa gota gota-3" data-depth="55"></div>
+                            <div class="capa fruta fruta-1" data-depth="60"><img src="assets/img/mora2.jpg" alt=""></div>
+                            <div class="capa fruta fruta-2" data-depth="90"><img src="assets/img/sabores-artesanales.jpg" alt=""></div>
+                            <div class="capa fruta fruta-3" data-depth="45"><img src="assets/img/leche-fresca.jpg" alt=""></div>
+                            <div class="capa sello" data-depth="110">
+                                <img src="assets/img/logo.png" alt="">
+                                <div>¡Sabores que deleitan!<small>Hecho a mano, en lotes pequeños</small></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ Nosotros ============ -->
+        <section id="nosotros" class="seccion">
+            <div class="container">
+                <div class="row align-items-center g-5" data-reveal>
+                    <div class="col-md-5">
+                        <div class="medallon" data-tilt="12">
+                            <div class="medallon-aro" data-depth="0" aria-hidden="true"></div>
+                            <div class="medallon-disco" data-depth="40">
+                                <img src="assets/img/logo.png" alt="Logo de Yogurt Ocad">
+                            </div>
+                            <span class="medallon-fruta f1" data-depth="90" aria-hidden="true"><img src="assets/img/mora2.jpg" alt=""></span>
+                            <span class="medallon-fruta f2" data-depth="110" aria-hidden="true"><img src="assets/img/sabores-artesanales.jpg" alt=""></span>
+                            <span class="medallon-fruta f3" data-depth="70" aria-hidden="true"><img src="assets/img/leche-fresca.jpg" alt=""></span>
+                            <span class="medallon-sello" data-depth="80" aria-hidden="true"><span><strong>100%</strong>artesanal</span></span>
+                        </div>
+                    </div>
+                    <div class="col-md-7">
+                        <h2 class="mb-4">Hecho cerca de ti, por gente que conoces.</h2>
+                        <p>En <strong>Yogurt Ocad</strong> elaboramos yogures artesanales con ingredientes frescos y
+                            naturales. Nacimos para ofrecer a las familias un producto saludable y delicioso, con el
+                            sabor auténtico de lo que se hace con calma.</p>
+                        <p class="mb-0">Somos una empresa local: compramos la leche y la fruta a productores de la
+                            región y cuidamos cada lote, desde el ordeño hasta que el frasco llega a tu nevera.</p>
+                        <div class="cifras">
+                            <div><strong>6</strong><span>sabores de la casa</span></div>
+                            <div><strong>1 L</strong><span>por frasco</span></div>
+                            <div><strong>0</strong><span>conservantes</span></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="pilares" data-reveal>
+                    <article class="pilar">
+                        <h3><i class="bi bi-bullseye"></i> Misión</h3>
+                        <p>Elaborar yogures artesanales de alta calidad con ingredientes frescos y naturales, para
+                            promover una alimentación saludable, apoyar a los productores locales y fomentar el
+                            bienestar de nuestra comunidad.</p>
+                    </article>
+                    <article class="pilar">
+                        <h3><i class="bi bi-eye"></i> Visión</h3>
+                        <p>Ser la empresa de yogures artesanales de referencia en la región, reconocida por su calidad,
+                            su innovación y su compromiso social con el desarrollo sostenible y los hábitos de vida
+                            saludables.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ Sabores (se cargan desde la API o el catálogo local) ============ -->
+        <section id="sabores" class="seccion pt-0">
+            <div class="container">
+                <div class="seccion-intro">
+                    <h2 class="mb-3">Nuestros sabores</h2>
+                    <p>Todos vienen en presentación de 1 litro. Toca una foto para ver el detalle y elegir cuántos
+                        quieres.</p>
+                </div>
+                <div class="productos-grid" id="productos-grid" aria-live="polite" aria-busy="true"></div>
+            </div>
+        </section>
+
+        <!-- ============ Testimonios ============ -->
+        <section id="testimonios" class="seccion testimonios">
+            <div class="container">
+                <h2 class="text-center mb-2">Lo que dicen nuestros clientes</h2>
+                <div id="testimoniosCarousel" class="carousel slide" data-bs-ride="carousel" data-bs-interval="6000">
+                    <div class="carousel-inner">
+                        <div class="carousel-item active">
+                            <figure class="testimonio">
+                                <blockquote>"El yogurt de fresa es mi favorito: se nota que es artesanal y natural."</blockquote>
+                                <figcaption class="d-flex align-items-center justify-content-center gap-3">
+                                    <img src="assets/img/testimonio1.jpg" alt="">
+                                    <span class="autor text-start">María López<small>Clienta frecuente</small></span>
+                                </figcaption>
+                            </figure>
+                        </div>
+                        <div class="carousel-item">
+                            <figure class="testimonio">
+                                <blockquote>"Excelente atención y productos frescos. El yogurt de mora es delicioso."</blockquote>
+                                <figcaption class="d-flex align-items-center justify-content-center gap-3">
+                                    <img src="assets/img/testimonio2.jpg" alt="">
+                                    <span class="autor text-start">Carlos Ramírez<small>Padre de familia</small></span>
+                                </figcaption>
+                            </figure>
+                        </div>
+                        <div class="carousel-item">
+                            <figure class="testimonio">
+                                <blockquote>"Me encanta que apoyen a productores locales. El sabor es único."</blockquote>
+                                <figcaption class="d-flex align-items-center justify-content-center gap-3">
+                                    <img src="assets/img/testimonio3.jpg" alt="">
+                                    <span class="autor text-start">Ana Torres<small>Nutricionista</small></span>
+                                </figcaption>
+                            </figure>
+                        </div>
+                        <div class="carousel-item">
+                            <figure class="testimonio">
+                                <blockquote>"El kumis es perfecto para mis desayunos. ¡Gracias, Yogurt Ocad!"</blockquote>
+                                <figcaption class="d-flex align-items-center justify-content-center gap-3">
+                                    <img src="assets/img/testimonio4.jpg" alt="">
+                                    <span class="autor text-start">Jorge Castillo<small>Deportista</small></span>
+                                </figcaption>
+                            </figure>
+                        </div>
+                        <div class="carousel-item">
+                            <figure class="testimonio">
+                                <blockquote>"La calidad y el sabor son insuperables. Siempre los recomiendo."</blockquote>
+                                <figcaption class="d-flex align-items-center justify-content-center gap-3">
+                                    <img src="assets/img/testimonio5.jpg" alt="">
+                                    <span class="autor text-start">Luisa Fernández<small>Chef</small></span>
+                                </figcaption>
+                            </figure>
+                        </div>
+                    </div>
+
+                    <button class="carousel-control-prev" type="button" data-bs-target="#testimoniosCarousel" data-bs-slide="prev">
+                        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                        <span class="visually-hidden">Anterior</span>
+                    </button>
+                    <button class="carousel-control-next" type="button" data-bs-target="#testimoniosCarousel" data-bs-slide="next">
+                        <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                        <span class="visually-hidden">Siguiente</span>
+                    </button>
+                    <div class="carousel-indicators mb-0">
+                        <button type="button" data-bs-target="#testimoniosCarousel" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Opinión 1"></button>
+                        <button type="button" data-bs-target="#testimoniosCarousel" data-bs-slide-to="1" aria-label="Opinión 2"></button>
+                        <button type="button" data-bs-target="#testimoniosCarousel" data-bs-slide-to="2" aria-label="Opinión 3"></button>
+                        <button type="button" data-bs-target="#testimoniosCarousel" data-bs-slide-to="3" aria-label="Opinión 4"></button>
+                        <button type="button" data-bs-target="#testimoniosCarousel" data-bs-slide-to="4" aria-label="Opinión 5"></button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ Cómo pedir + seguimiento ============ -->
+        <section id="pedidos" class="seccion">
+            <div class="container">
+                <div class="seccion-intro">
+                    <h2 class="mb-3">Así de fácil es pedir</h2>
+                    <p>Cada litro cuesta $10.000 y el envío tiene un valor fijo. Te confirmamos todo por WhatsApp.</p>
+                </div>
+
+                <ol class="pasos-pedido" data-reveal>
+                    <li>
+                        <h3>Elige tus sabores</h3>
+                        <p>Añade al carrito los que quieras, en la cantidad que necesites.</p>
+                    </li>
+                    <li>
+                        <h3>Confirma tus datos</h3>
+                        <p>Escribe la dirección de entrega y cómo prefieres pagar.</p>
+                    </li>
+                    <li>
+                        <h3>Recíbelo en casa</h3>
+                        <p>Te escribimos para coordinar la entrega y te damos un código para seguir el pedido.</p>
+                    </li>
+                </ol>
+
+                <div class="d-flex justify-content-center mb-5">
+                    <a href="pages/carrito.html" class="btn btn-primario btn-lg"><i class="bi bi-bag"></i> Ir al carrito</a>
+                </div>
+
+                <div class="seguimiento" data-reveal>
+                    <div>
+                        <h3>¿Ya hiciste un pedido?</h3>
+                        <p>Escribe el código que te dimos al confirmarlo para ver en qué va.</p>
+                    </div>
+                    <form id="form-seguimiento" novalidate>
+                        <label for="codigo-pedido" class="visually-hidden">Código del pedido</label>
+                        <input type="text" class="form-control form-control-lg" id="codigo-pedido"
+                            placeholder="Ej. OC-7K3P9Q" maxlength="9" autocomplete="off" required>
+                        <button type="submit" class="btn btn-primario btn-lg">Consultar</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ Contacto ============ -->
+        <section id="contacto" class="seccion pt-0">
+            <div class="container">
+                <div class="row g-5 align-items-center" data-reveal>
+                    <div class="col-lg-5">
+                        <h2 class="mb-4">Visítanos o escríbenos</h2>
+                        <ul class="contacto-lista">
+                            <li><i class="bi bi-geo-alt"></i>
+                                <div><strong>Dirección</strong>Calle 123 #45-67, Ciudad, País</div>
+                            </li>
+                            <li><i class="bi bi-whatsapp"></i>
+                                <div><strong>WhatsApp y teléfono</strong><a href="https://wa.me/573146145727" target="_blank" rel="noopener">314 614 57 27</a></div>
+                            </li>
+                            <li><i class="bi bi-envelope"></i>
+                                <div><strong>Correo</strong><a href="mailto:info@yogurtocad.com">info@yogurtocad.com</a></div>
+                            </li>
+                            <li><i class="bi bi-clock"></i>
+                                <div><strong>Horario</strong>Lunes a sábado, 8:00 a.m. a 6:00 p.m.</div>
+                            </li>
+                        </ul>
+                        <p class="mb-0 texto-suave">¿Tienes un evento o un pedido especial? Escríbenos y lo
+                            preparamos.</p>
+                    </div>
+                    <div class="col-lg-7">
+                        <div class="ratio ratio-16x9 mapa">
+                            <iframe src="https://www.google.com/maps?q=4.710988,-74.072092&z=15&output=embed"
+                                style="border:0;" allowfullscreen loading="lazy"
+                                referrerpolicy="no-referrer-when-downgrade" title="Ubicación de Yogurt Ocad"></iframe>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div id="layout-footer"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="assets/js/pages/home.js"></script>
+</body>
+
+</html>

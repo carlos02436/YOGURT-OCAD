@@ -1,0 +1,106 @@
+/* ==========================================================================
+   Footer y botón de volver arriba
+   ========================================================================== */
+.site-footer {
+    margin-top: clamp(3rem, 6vw, 5rem);
+    background: var(--mora-2);
+    color: rgba(255, 255, 255, .75);
+    border-radius: var(--r-xl) var(--r-xl) 0 0;
+    padding: clamp(3rem, 6vw, 4.5rem) 0 1.5rem;
+}
+
+.site-footer a { color: rgba(255, 255, 255, .8); text-decoration: none; }
+.site-footer a:hover { color: #fff; text-decoration: underline; }
+
+.footer-cta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    padding-bottom: 2.5rem;
+    margin-bottom: 2.5rem;
+    border-bottom: 1px solid rgba(255, 255, 255, .12);
+}
+
+.footer-cta h2 { color: #fff; font-size: clamp(1.8rem, 3.5vw, 2.4rem); margin: 0; max-width: 20ch; }
+
+.footer-grid {
+    display: grid;
+    gap: 2rem;
+    grid-template-columns: 1.4fr 1fr 1fr 1.2fr;
+}
+
+.footer-marca { display: flex; align-items: center; gap: .75rem; margin-bottom: 1rem; }
+.footer-marca img { width: 52px; height: 52px; border-radius: 50%; background: #fff; }
+.footer-marca span {
+    font-family: var(--f-display);
+    font-variation-settings: "SOFT" 100;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #fff;
+}
+
+.site-footer h3 {
+    font-family: var(--f-texto);
+    font-size: 1rem;
+    font-weight: 600;
+    color: #fff;
+    margin-bottom: 1rem;
+}
+
+.site-footer ul { list-style: none; padding: 0; margin: 0; display: grid; gap: .5rem; }
+.site-footer li i { width: 1.4rem; color: var(--arequipe); }
+
+.footer-redes { display: flex; gap: .5rem; margin-top: 1.25rem; }
+.footer-redes a {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: rgba(255, 255, 255, .1);
+    color: #fff;
+    font-size: 1.1rem;
+    transition: background .2s, transform .3s var(--ease);
+}
+.footer-redes a:hover { background: var(--arequipe); text-decoration: none; transform: translateY(-3px); }
+
+.footer-base {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-top: 3rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid rgba(255, 255, 255, .12);
+    font-size: .9rem;
+}
+
+@media (max-width: 991.98px) { .footer-grid { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 575.98px) { .footer-grid { grid-template-columns: 1fr; } }
+
+/* Volver arriba */
+.btn-subir {
+    position: fixed;
+    right: 24px;
+    bottom: 24px;
+    z-index: var(--z-flotante);
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    border: 1px solid var(--linea);
+    background: var(--superficie);
+    color: var(--tinta);
+    box-shadow: var(--sombra-2);
+    display: grid;
+    place-items: center;
+    font-size: 1.15rem;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(12px);
+    transition: opacity .3s, transform .4s var(--ease), visibility 0s .3s, background .2s, color .2s;
+}
+
+.btn-subir.is-visible { opacity: 1; visibility: visible; transform: none; transition: opacity .3s, transform .4s var(--ease), background .2s, color .2s; }
+.btn-subir:hover { background: var(--tinta); color: var(--leche); }

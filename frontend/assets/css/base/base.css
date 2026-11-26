@@ -1,0 +1,100 @@
+/* ==========================================================================
+   Base: tipografía, layout general, accesibilidad
+   ========================================================================== */
+html { scroll-behavior: smooth; scroll-padding-top: calc(var(--h-mainbar) + 24px); }
+
+body {
+    font-family: var(--f-texto);
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    color: var(--tinta);
+    background:
+        radial-gradient(1100px 700px at -10% -5%, var(--fondo-brillo-1), transparent 60%),
+        radial-gradient(900px 700px at 110% 105%, var(--fondo-brillo-2), transparent 60%),
+        var(--leche);
+    background-attachment: fixed;
+    padding-top: var(--h-header);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+}
+
+h1, h2, h3, h4, .display-font {
+    font-family: var(--f-display);
+    font-variation-settings: "SOFT" 100, "opsz" 72;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    line-height: 1.08;
+    color: inherit;
+}
+
+h1 { font-size: clamp(2.4rem, 5vw, 3.6rem); }
+h2 { font-size: clamp(2rem, 4vw, 2.6rem); }
+h3 { font-size: 1.6rem; }
+h4 { font-size: 1.3rem; }
+h5, h6 { font-family: var(--f-texto); font-weight: 600; }
+
+p { max-width: 68ch; }
+.text-center p, p.text-center { margin-inline: auto; }
+
+a { color: var(--hoja); text-underline-offset: 3px; }
+a:hover { color: var(--hoja-texto); }
+
+img { max-width: 100%; }
+
+::selection { background: var(--arequipe); color: #fff; }
+
+:focus-visible {
+    outline: 3px solid var(--hoja);
+    outline-offset: 3px;
+    box-shadow: none !important;
+}
+
+.skip-link {
+    position: fixed;
+    left: 1rem;
+    top: -100px;
+    z-index: calc(var(--z-toast) + 1);
+    background: var(--tinta);
+    color: var(--leche);
+    padding: .6rem 1rem;
+    border-radius: var(--r-input);
+    text-decoration: none;
+}
+.skip-link:focus { top: 1rem; color: var(--leche); }
+
+/* Secciones */
+.seccion { padding-block: clamp(4rem, 9vw, 7rem); }
+.seccion-intro { max-width: 46rem; margin: 0 auto 3rem; text-align: center; }
+.seccion-intro p { color: var(--tinta-suave); font-size: 1.15rem; margin-inline: auto; }
+.texto-suave { color: var(--tinta-suave); }
+
+/* Encabezado de página interna */
+.pagina-cabecera {
+    padding-block: clamp(2.5rem, 6vw, 4.5rem) clamp(1.5rem, 4vw, 2.5rem);
+}
+.pagina-cabecera h1 { margin-bottom: .75rem; }
+.pagina-cabecera p { color: var(--tinta-suave); font-size: 1.15rem; margin: 0; }
+
+.migas { display: flex; gap: .5rem; align-items: center; font-size: .92rem; color: var(--tinta-tenue); margin-bottom: 1rem; }
+.migas a { color: var(--tinta-suave); text-decoration: none; }
+.migas a:hover { color: var(--hoja); }
+
+/* Estrellas */
+.calificacion { color: var(--arequipe); font-size: .9rem; letter-spacing: .05em; }
+.calificacion span { color: var(--tinta-suave); letter-spacing: 0; margin-left: .3rem; }
+
+/* Revelado al hacer scroll */
+@media (prefers-reduced-motion: no-preference) {
+    .js [data-reveal] {
+        opacity: 0;
+        transform: translateY(32px);
+        transition: opacity .9s var(--ease), transform .9s var(--ease);
+    }
+    .js [data-reveal].is-visible { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+    [data-tilt] { transform: none !important; }
+}

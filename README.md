@@ -1,53 +1,112 @@
-# YOGURT-OCAD
-## Descripción
+# Yogurt Ocad
 
-**YOGURT OCAD** es una plataforma web innovadora dedicada a la gestión, visualización y promoción de productos de yogurt artesanal. Nuestro objetivo es ofrecer una experiencia intuitiva y segura para que los usuarios puedan explorar una amplia gama de yogures, conocer sus beneficios y realizar pedidos en línea de manera eficiente.
+Sitio web de **Yogurt Ocad**, yogures artesanales hechos con leche fresca y fruta de productores de la región.
+Los clientes ven los sabores, arman su pedido en el carrito, lo confirman y reciben un código para seguirlo.
+El pedido se guarda en MySQL y se envía por WhatsApp para coordinar la entrega.
 
-## Características principales
+## Tecnologías
 
-- **Catálogo interactivo:** Visualiza productos con imágenes de alta calidad, descripciones detalladas y filtros de búsqueda.
-- **Sistema de pedidos en línea:** Realiza compras de forma rápida y segura, con seguimiento de pedidos en tiempo real.
-- **Información nutricional:** Consulta valores nutricionales, ingredientes y beneficios para la salud de cada producto.
-- **Gestión de usuarios:** Registro, inicio de sesión y perfiles personalizados para una experiencia adaptada.
-- **Panel administrativo:** Herramientas para la gestión de productos, pedidos y usuarios (solo para administradores).
-- **Soporte y contacto:** Sección dedicada para atención al cliente y resolución de dudas.
+| Capa | Tecnología |
+|---|---|
+| Frontend | HTML5, CSS3 (tokens + componentes), JavaScript sin frameworks, Bootstrap 5.3 (CDN) |
+| Backend | PHP 8.2 con PDO, API JSON |
+| Base de datos | MySQL / MariaDB (XAMPP) |
+| Servidor local | Apache de XAMPP |
 
-## Instalación
+No hay paso de compilación ni dependencias de npm.
 
-1. Clona este repositorio:
-    ```bash
-    git clone https://github.com/tu-usuario/yogurt-ocad.git
-    ```
-2. Ingresa al directorio del proyecto:
-    ```bash
-    cd yogurt-ocad
-    ```
-3. Instala las dependencias:
-    ```bash
-    npm install
-    ```
-4. Inicia la aplicación:
-    ```bash
-    npm start
-    ```
+## Estructura
 
-## Tecnologías utilizadas
+```
+YOGURT-OCAD/
+├── index.html                  Redirige a frontend/
+├── frontend/                   Lo que ve el cliente
+│   ├── index.html              Inicio: hero 3D, sabores, opiniones, cómo pedir, contacto
+│   ├── pages/
+│   │   ├── carrito.html        Carrito, datos de entrega, pago y confirmación
+│   │   └── preparacion.html    Proceso de elaboración y beneficios
+│   └── assets/
+│       ├── css/
+│       │   ├── main.css        Punto de entrada (importa base y componentes)
+│       │   ├── base/           tokens.css (colores, tipografía, capas), base.css
+│       │   ├── components/     header, botones y formularios, tarjeta de producto,
+│       │   │                   modales/panel/avisos, footer
+│       │   └── pages/          home.css, cart.css, prep.css
+│       ├── js/
+│       │   ├── core/           config, utils, api, catalog, store (carrito), ui (modales),
+│       │   │                   layout (header/footer compartidos), effects3d
+│       │   └── pages/          home.js, carrito.js
+│       └── img/
+├── backend/
+│   ├── api/                    Endpoints públicos
+│   │   ├── productos.php       GET  catálogo
+│   │   ├── pedidos.php         POST crear pedido · GET seguimiento por código
+│   │   └── salud.php           GET  estado de PHP y la base de datos
+│   ├── config/                 config.php (+ config.local.php opcional, no versionado)
+│   ├── src/                    bootstrap, Database, Http/, Repositories/, Services/
+│   ├── database/               schema.sql, seed.sql
+│   └── .htaccess               Solo api/ es accesible desde el navegador
+├── docs/
+│   └── API.md                  Contrato de la API
+└── .claude/skills/             Guías de diseño para Claude Code
+```
 
-- **Frontend:** HTML5, CSS3, JavaScript, React.js
-- **Backend:** Node.js, Express.js
-- **Base de datos:** MongoDB (o especificar la base de datos utilizada)
-- **Control de versiones:** Git y GitHub
-- **Herramientas adicionales:** Axios, Redux, dotenv, entre otras
+## Instalación (XAMPP)
 
-## Contribuciones
+1. Copia el proyecto en `C:\xampp\htdocs\YOGURT-OCAD`.
+2. En el panel de XAMPP, enciende **Apache** y **MySQL**.
+3. Crea la base de datos y carga el catálogo. Puedes hacerlo en phpMyAdmin (`http://localhost/phpmyadmin` → Importar)
+   con `backend/database/schema.sql` y luego `backend/database/seed.sql`, o por consola:
+   ```bash
+   C:\xampp\mysql\bin\mysql.exe -u root < backend/database/schema.sql
+   C:\xampp\mysql\bin\mysql.exe -u root < backend/database/seed.sql
+   ```
+4. Abre `http://localhost/YOGURT-OCAD/`.
+5. Comprueba la API en `http://localhost/YOGURT-OCAD/backend/api/salud.php`.
 
-¡Las contribuciones son bienvenidas! Si deseas colaborar, por favor abre un issue o envía un pull request con tus sugerencias o mejoras. Consulta el archivo `CONTRIBUTING.md` para más detalles sobre el proceso de contribución.
+Si tu MySQL tiene contraseña, copia `backend/config/config.local.example.php` como `config.local.php` y escríbela allí.
 
-## Licencia
+### Sin backend
 
-Este proyecto está bajo la licencia MIT. Consulta el archivo `LICENSE` para más información.
+Si abres el frontend con Live Server o sin MySQL, el sitio sigue funcionando: usa el catálogo local de
+`assets/js/core/catalog.js` y, al confirmar, ofrece enviar el pedido directamente por WhatsApp.
+Mantén ese catálogo igual a `seed.sql`.
+
+## Cómo funciona un pedido
+
+1. El cliente añade sabores. El carrito vive en `localStorage` (clave `carrito`).
+2. En `carrito.html` escribe sus datos y elige el método de pago (efectivo, Nequi, Daviplata o tarjeta).
+3. Al confirmar, el frontend envía `POST backend/api/pedidos.php`. El servidor **recalcula precios desde MySQL**,
+   guarda cliente, pedido e ítems en una transacción y devuelve un código (`OC-XXXXXX`).
+4. El cliente envía el resumen por WhatsApp y puede consultar el estado en *Inicio → Seguir pedido*.
+
+Los estados de un pedido son `pendiente`, `confirmado`, `en_preparacion`, `en_camino`, `entregado` y `cancelado`.
+Por ahora se cambian desde phpMyAdmin (tabla `pedidos`, columna `estado`).
+
+## Configuración del negocio
+
+| Dato | Dónde |
+|---|---|
+| Costo de envío, número de WhatsApp para pedidos | `backend/config/config.php` (`negocio`) |
+| Teléfono, correo, dirección, horario y redes del sitio | `frontend/assets/js/core/config.js` |
+| Productos, precios y colores | Tabla `productos` (y `catalog.js` como respaldo) |
+
+## Diseño
+
+El sistema visual (paleta tomada del logo y la fruta, tipografías Fraunces y Outfit, efectos 3D, modales)
+está documentado en `.claude/skills/yogurt-ocad-ui/SKILL.md`. Para mantenerlo:
+
+- Header, menú móvil, panel del carrito, búsqueda y footer se generan desde `layout.js`: se editan en un solo lugar.
+- Usa `Ocad.ui.dialog()`, `Ocad.ui.confirm()` y `Ocad.ui.toast()` en lugar de `alert()` o `confirm()`.
+- Añade `data-tilt`, `data-depth` y `data-reveal` para los efectos 3D. Se desactivan solos con movimiento reducido.
+
+## Pendiente
+
+- Panel administrativo para cambiar el estado de los pedidos y editar productos.
+- Pasarela de pago para tarjeta (hoy se coordina por WhatsApp).
+- Fotos propias para melocotón, arequipe y mango (hoy se muestran con su color).
+- Reemplazar la dirección y el correo de ejemplo por los datos reales.
 
 ## Contacto
 
-Para consultas, sugerencias o soporte, puedes escribirnos a [contacto@yogurtocad.com](mailto:contacto@yogurtocad.com) o visitar la sección de contacto en la página web.
-
+WhatsApp: 314 614 57 27 · [info@yogurtocad.com](mailto:info@yogurtocad.com)

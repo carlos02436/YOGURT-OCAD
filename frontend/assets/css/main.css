@@ -1,0 +1,13 @@
+/* ==========================================================================
+   Yogurt Ocad — hoja principal
+   Orden: tokens → base → componentes. Cada página añade su propio CSS
+   (assets/css/pages/*.css) después de este archivo.
+   Guía de diseño: .claude/skills/yogurt-ocad-ui/SKILL.md
+   ========================================================================== */
+@import url("base/tokens.css");
+@import url("base/base.css");
+@import url("components/header.css");
+@import url("components/buttons-forms.css");
+@import url("components/product-card.css");
+@import url("components/overlays.css");
+@import url("components/footer.css");

@@ -1,0 +1,11 @@
+# Solo la carpeta api/ es pública. Config, código fuente y SQL quedan bloqueados.
+Options -Indexes
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteRule ^(config|src|database)(/|$) - [F,L]
+</IfModule>
+
+<FilesMatch "\.(sql|md|example\.php)$">
+    Require all denied
+</FilesMatch>

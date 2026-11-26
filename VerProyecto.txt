@@ -1,0 +1,45 @@
+VER EL PROYECTO YOGURT OCAD
+===========================
+
+1. Abrir el panel de XAMPP y encender:
+   - Apache
+   - MySQL
+
+2. (Solo la primera vez) Crear la base de datos.
+   Abrir una terminal en C:\xampp\htdocs\YOGURT-OCAD y ejecutar:
+
+   C:\xampp\mysql\bin\mysql.exe -u root < backend/database/schema.sql
+   C:\xampp\mysql\bin\mysql.exe -u root < backend/database/seed.sql
+
+   (También se puede importar desde phpMyAdmin: http://localhost/phpmyadmin → Importar)
+
+3. Abrir en el navegador:
+
+   Sitio web .............. http://localhost/YOGURT-OCAD/
+   Carrito y pago ......... http://localhost/YOGURT-OCAD/frontend/pages/carrito.html
+   Cómo lo hacemos ........ http://localhost/YOGURT-OCAD/frontend/pages/preparacion.html
+
+4. Comprobar que el backend funciona:
+
+   Estado de la API ....... http://localhost/YOGURT-OCAD/backend/api/salud.php
+   Productos (JSON) ....... http://localhost/YOGURT-OCAD/backend/api/productos.php
+   Base de datos .......... http://localhost/phpmyadmin  (base: yogurt_ocad)
+
+5. Ver los pedidos que llegan:
+   phpMyAdmin → yogurt_ocad → tabla "pedidos"
+   Para cambiar el estado de un pedido, editar la columna "estado":
+   pendiente, confirmado, en_preparacion, en_camino, entregado, cancelado
+
+ATAJOS DENTRO DEL SITIO
+-----------------------
+   Ctrl + K ............... Buscar sabores y páginas
+   Icono luna / sol ....... Cambiar tema claro / oscuro
+   Icono bolsa ............ Abrir el carrito
+
+SI ALGO NO CARGA
+----------------
+   - Página en blanco o sin estilos: revisar que Apache esté encendido.
+   - "No hay conexión con la base de datos": encender MySQL y repetir el paso 2.
+   - Abriendo con Live Server (puerto 5501) el sitio funciona, pero los pedidos
+     no se guardan en la base de datos: se envían solo por WhatsApp.
+   - Ver cambios recientes: recargar con Ctrl + F5.

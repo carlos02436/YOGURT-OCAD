@@ -1,0 +1,209 @@
+/* ==========================================================================
+   Página: cómo lo hacemos (preparación + beneficios)
+   ========================================================================== */
+.prep-hero {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    gap: clamp(2rem, 5vw, 4rem);
+    align-items: center;
+    padding-block: clamp(2.5rem, 6vw, 4.5rem);
+}
+
+.prep-hero h1 { font-size: clamp(2.6rem, 5.5vw, 4.4rem); line-height: 1; letter-spacing: -.03em; }
+.prep-hero p { font-size: 1.2rem; color: var(--tinta-suave); }
+
+.prep-mosaico {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 1fr 1fr;
+    gap: .9rem;
+    aspect-ratio: 1 / .9;
+}
+
+.prep-mosaico img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: var(--r-card);
+    box-shadow: var(--sombra-2);
+}
+
+.prep-mosaico img:first-child { grid-row: span 2; border-radius: var(--r-xl); }
+
+@media (max-width: 991.98px) { .prep-hero { grid-template-columns: 1fr; } }
+
+/* Índice de pasos (navegación rápida) */
+.indice-pasos {
+    display: flex;
+    gap: .5rem;
+    overflow-x: auto;
+    padding: .25rem .25rem 1rem;
+    margin: 0 -.25rem 2rem;
+    list-style: none;
+    scrollbar-width: thin;
+}
+
+.indice-pasos a {
+    display: inline-flex;
+    align-items: center;
+    gap: .5rem;
+    white-space: nowrap;
+    padding: .5rem 1rem .5rem .5rem;
+    border-radius: var(--r-pill);
+    background: var(--superficie);
+    border: 1px solid var(--linea);
+    color: var(--tinta);
+    text-decoration: none;
+    font-weight: 500;
+    font-size: .95rem;
+}
+
+.indice-pasos a span {
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: var(--leche);
+    font-weight: 700;
+    font-size: .8rem;
+}
+
+.indice-pasos a:hover { border-color: var(--tinta); }
+.indice-pasos a:hover span { background: var(--tinta); color: var(--leche); }
+
+/* Línea de tiempo: pasos reales y en orden, por eso van numerados */
+.linea-tiempo { list-style: none; padding: 0; margin: 0; position: relative; }
+
+.linea-tiempo::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: linear-gradient(var(--linea), var(--linea)) center / 2px 100% no-repeat;
+    transform: translateX(-50%);
+}
+
+.paso {
+    display: grid;
+    grid-template-columns: 1fr 88px 1fr;
+    align-items: center;
+    gap: 0;
+    padding-block: clamp(1.5rem, 4vw, 2.5rem);
+}
+
+.paso-foto { grid-column: 1; perspective: 1000px; }
+.paso-texto { grid-column: 3; }
+.paso:nth-child(even) .paso-foto { grid-column: 3; grid-row: 1; }
+.paso:nth-child(even) .paso-texto { grid-column: 1; grid-row: 1; text-align: right; }
+.paso:nth-child(even) .paso-texto p { margin-left: auto; }
+
+.paso-foto img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: var(--r-xl);
+    box-shadow: var(--sombra-3d);
+}
+
+.paso-num {
+    grid-column: 2;
+    grid-row: 1;
+    justify-self: center;
+    position: relative;
+    z-index: 1;
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: var(--tinta);
+    color: var(--leche);
+    font: 700 1.4rem var(--f-display);
+    box-shadow: 0 0 0 8px var(--leche);
+}
+
+.paso h2 { font-size: clamp(1.7rem, 3vw, 2.2rem); margin-bottom: .75rem; }
+.paso p { color: var(--tinta-suave); }
+.paso .dato {
+    display: inline-flex;
+    align-items: center;
+    gap: .5rem;
+    margin-top: .25rem;
+    padding: .4rem .85rem;
+    border-radius: var(--r-pill);
+    background: var(--hoja-suave);
+    color: var(--hoja-2);
+    font-weight: 600;
+    font-size: .9rem;
+}
+
+@media (max-width: 767.98px) {
+    .linea-tiempo::before { left: 27px; }
+    .paso { grid-template-columns: 56px 1fr; column-gap: 1.25rem; row-gap: 1rem; align-items: start; }
+    .paso-num,
+    .paso:nth-child(even) .paso-num { grid-column: 1; grid-row: 1 / span 2; align-self: start; }
+    .paso-foto,
+    .paso:nth-child(even) .paso-foto { grid-column: 2; grid-row: 1; }
+    .paso-texto,
+    .paso:nth-child(even) .paso-texto { grid-column: 2; grid-row: 2; text-align: left; }
+}
+
+/* Beneficios */
+.beneficios { background: var(--superficie); border-radius: var(--r-xl); }
+
+.beneficios-layout {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: clamp(2rem, 5vw, 4rem);
+    align-items: start;
+}
+
+.beneficios-fotos { position: sticky; top: calc(var(--h-mainbar) + 24px); }
+.beneficios-fotos .carousel { border-radius: var(--r-xl); overflow: hidden; box-shadow: var(--sombra-3d); }
+.beneficios-fotos img { aspect-ratio: 4 / 5; object-fit: cover; }
+
+.beneficios-lista { list-style: none; padding: 0; margin: 0; display: grid; gap: 1rem; }
+
+.beneficio {
+    display: grid;
+    grid-template-columns: 52px 1fr;
+    gap: 1.1rem;
+    padding: 1.25rem;
+    border-radius: var(--r-card);
+    border: 1px solid var(--linea);
+    transition: border-color .2s, background .2s;
+}
+
+.beneficio:hover { border-color: rgba(47, 107, 62, .35); background: rgba(47, 107, 62, .03); }
+
+.beneficio i {
+    width: 52px;
+    height: 52px;
+    border-radius: 14px;
+    display: grid;
+    place-items: center;
+    background: var(--hoja-suave);
+    color: var(--hoja);
+    font-size: 1.35rem;
+}
+
+.beneficio h3 { font-size: 1.3rem; margin: 0 0 .3rem; }
+.beneficio p { margin: 0; color: var(--tinta-suave); font-size: .98rem; }
+
+@media (max-width: 991.98px) {
+    .beneficios-layout { grid-template-columns: 1fr; }
+    .beneficios-fotos { position: static; }
+    .beneficios-fotos img { aspect-ratio: 16 / 10; }
+}
+
+.cierre {
+    text-align: center;
+    padding-block: clamp(3rem, 7vw, 5rem) 0;
+}
+
+.cierre h2 { font-size: clamp(2rem, 4vw, 3rem); max-width: 22ch; margin: 0 auto 1.5rem; }
+
+.paso-foto[data-tilt] { position: relative; border-radius: var(--r-xl); }

@@ -1,0 +1,157 @@
+/* ==========================================================================
+   Tokens de diseño — colores tomados del logo de Yogurt Ocad:
+     negro del monograma #000 · verde de las hojas #1F6026
+     caramelo/arequipe de los números #A4825A · crema del chorro de leche #E7DFCE
+   Los nombres --mora y --fresa se conservan por compatibilidad:
+     --mora  = verde profundo (superficies oscuras de marca)
+     --fresa = rojo para errores, avisos y acciones destructivas
+   ========================================================================== */
+:root {
+    /* Fondo y superficies (crema de la leche) */
+    --leche: #F7F2E9;
+    --leche-2: #ECE3D3;
+    --superficie: #FFFDF9;
+    --blanco: #FFFFFF;
+
+    /* Texto (negro del monograma, cálido) */
+    --tinta: #1A1614;
+    --tinta-suave: #5B524A;
+    --tinta-tenue: #8C8277;
+    --linea: rgba(26, 22, 20, .1);
+    --linea-fuerte: rgba(26, 22, 20, .2);
+
+    /* Marca */
+    --primario: #1F6026;        /* verde de las hojas: acciones principales */
+    --primario-2: #164A1C;
+    --sombra-primario: rgba(31, 96, 38, .5);
+    --hoja: #1F6026;
+    --hoja-2: #164A1C;
+    --hoja-suave: rgba(31, 96, 38, .1);
+    --hoja-texto: var(--hoja);
+    --arequipe: #A4825A;        /* caramelo de los números del logo */
+    --arequipe-2: #84653F;      /* caramelo con contraste para texto */
+    --arequipe-suave: rgba(164, 130, 90, .16);
+    --mora: #1E4A26;            /* verde profundo: testimonios, seguimiento */
+    --mora-2: #15120F;          /* negro del monograma: barra superior y footer */
+
+    /* Estados */
+    --fresa: #C8323F;           /* errores y acciones destructivas */
+    --fresa-2: #A82532;
+    --aviso: #8A5A12;
+
+    /* Fondo de página: crema con brillos de caramelo y verde */
+    --fondo-brillo-1: rgba(164, 130, 90, .2);
+    --fondo-brillo-2: rgba(31, 96, 38, .09);
+
+    /* Tipografía */
+    --f-display: "Fraunces", Georgia, serif;
+    --f-texto: "Outfit", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+    /* Radios (con jerarquía) */
+    --r-xl: 28px;
+    --r-card: 18px;
+    --r-md: 14px;
+    --r-input: 10px;
+    --r-pill: 999px;
+
+    /* Sombras (cálidas, del caramelo) */
+    --sombra-1: 0 1px 2px rgba(60, 45, 25, .06), 0 4px 12px rgba(60, 45, 25, .06);
+    --sombra-2: 0 2px 6px rgba(60, 45, 25, .06), 0 12px 28px -8px rgba(60, 45, 25, .2);
+    --sombra-3d: 0 2px 4px rgba(60, 45, 25, .06), 0 18px 40px -12px rgba(60, 45, 25, .32);
+    --sombra-modal: 0 30px 80px -20px rgba(21, 18, 15, .45), 0 0 0 1px rgba(26, 22, 20, .06);
+
+    --ease: cubic-bezier(.22, 1, .36, 1);
+
+    /* Capas: el header queda sobre todo el contenido; solo los diálogos lo cubren */
+    --z-flotante: 1020;
+    --z-header: 1040;
+    --z-mega: 1041;
+    --z-drawer: 1060;
+    --z-modal: 1070;
+    --z-toast: 1090;
+
+    /* Alturas del header (las usa el body para no tapar contenido) */
+    --h-topbar: 38px;
+    --h-mainbar: 76px;
+    --h-header: calc(var(--h-topbar) + var(--h-mainbar));
+
+    /* Bootstrap */
+    --bs-body-font-family: var(--f-texto);
+    --bs-body-color: var(--tinta);
+    --bs-body-bg: var(--leche);
+    --bs-success: var(--hoja);
+    --bs-success-rgb: 31, 96, 38;
+    --bs-primary: var(--primario);
+    --bs-primary-rgb: 31, 96, 38;
+    --bs-link-color: var(--hoja);
+    --bs-link-color-rgb: 31, 96, 38;
+    --bs-link-hover-color: var(--arequipe-2);
+    --bs-border-radius: var(--r-input);
+    --bs-border-color: var(--linea);
+}
+
+@media (max-width: 991.98px) {
+    :root {
+        --h-topbar: 0px;
+        --h-mainbar: 68px;
+    }
+}
+
+/* ==========================================================================
+   Tema oscuro: el negro del monograma con verde y caramelo.
+   Se activa con <html data-theme="oscuro">. --tinta pasa a ser crema, así los
+   elementos "invertidos" (fondo tinta + texto leche) se invierten solos.
+   ========================================================================== */
+[data-theme="oscuro"] {
+    color-scheme: dark;
+
+    --leche: #13110F;
+    --leche-2: #29241E;
+    --superficie: #1D1A16;
+    --tinta: #F1EADF;
+    --tinta-suave: #C4B9AA;
+    --tinta-tenue: #8F8577;
+    --linea: rgba(241, 234, 223, .09);
+    --linea-fuerte: rgba(241, 234, 223, .2);
+
+    --primario: #3F8F4B;
+    --primario-2: #4CA459;
+    --sombra-primario: rgba(63, 143, 75, .45);
+    --hoja: #6FBF7A;
+    --hoja-2: #8DD196;
+    --hoja-suave: rgba(111, 191, 122, .14);
+    --hoja-texto: #8DD196;
+    --arequipe: #C9A06C;
+    --arequipe-2: #D9B588;
+    --arequipe-suave: rgba(201, 160, 108, .16);
+    --mora: #173A1E;
+    --mora-2: #0B0A09;
+
+    --fresa: #E5566A;
+    --fresa-2: #F07A8A;
+    --aviso: #E2A54A;
+
+    --fondo-brillo-1: rgba(201, 160, 108, .1);
+    --fondo-brillo-2: rgba(63, 143, 75, .12);
+
+    --sombra-1: 0 1px 2px rgba(0, 0, 0, .3), 0 4px 12px rgba(0, 0, 0, .25);
+    --sombra-2: 0 2px 6px rgba(0, 0, 0, .3), 0 12px 28px -8px rgba(0, 0, 0, .5);
+    --sombra-3d: 0 2px 4px rgba(0, 0, 0, .3), 0 18px 40px -12px rgba(0, 0, 0, .7);
+    --sombra-modal: 0 30px 80px -20px rgba(0, 0, 0, .8), 0 0 0 1px rgba(241, 234, 223, .06);
+
+    --bs-body-color: var(--tinta);
+    --bs-body-bg: var(--leche);
+    --bs-border-color: var(--linea);
+    --bs-success-rgb: 111, 191, 122;
+    --bs-link-color: var(--hoja-texto);
+    --bs-link-color-rgb: 141, 209, 150;
+    --bs-link-hover-color: var(--arequipe-2);
+}
+
+/* Transición suave solo en el momento de cambiar de tema */
+.tema-cambiando,
+.tema-cambiando *,
+.tema-cambiando *::before,
+.tema-cambiando *::after {
+    transition: background-color .35s ease, border-color .35s ease, color .35s ease, box-shadow .35s ease !important;
+}

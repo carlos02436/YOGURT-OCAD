@@ -1,0 +1,211 @@
+/* ==========================================================================
+   Botones
+   ========================================================================== */
+.btn {
+    font-family: var(--f-texto);
+    font-weight: 600;
+    border-radius: var(--r-pill);
+    padding: .7rem 1.4rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: .5rem;
+    transition: transform .25s var(--ease), box-shadow .25s var(--ease), background .25s, color .25s, border-color .25s;
+}
+
+.btn-sm { padding: .45rem 1rem; font-size: .9rem; }
+.btn-lg { padding: .9rem 1.8rem; font-size: 1.05rem; }
+
+.btn-primario {
+    background: var(--primario);
+    color: #fff;
+    border: 0;
+    box-shadow: 0 1px 0 rgba(255, 255, 255, .25) inset, 0 8px 20px -8px var(--sombra-primario);
+}
+
+.btn-primario:hover,
+.btn-primario:focus-visible {
+    background: var(--primario-2);
+    color: #fff;
+    transform: translateY(-2px);
+    box-shadow: 0 1px 0 rgba(255, 255, 255, .25) inset, 0 14px 28px -10px var(--sombra-primario);
+}
+
+.btn-primario:active { transform: translateY(0) scale(.98); }
+
+.btn-primario:disabled,
+.btn-primario.disabled {
+    background: var(--tinta-tenue);
+    color: #fff;
+    box-shadow: none;
+    opacity: .55;
+}
+
+.btn-tinta { background: var(--tinta); color: var(--leche); border: 0; }
+.btn-tinta:hover { background: var(--mora); color: #fff; transform: translateY(-2px); }
+
+.btn-hoja { background: var(--hoja); color: #fff; border: 0; }
+.btn-hoja:hover { background: var(--hoja-2); color: #fff; transform: translateY(-2px); }
+
+.btn-linea {
+    background: transparent;
+    color: var(--tinta);
+    border: 1.5px solid var(--linea-fuerte);
+}
+
+.btn-linea:hover { border-color: var(--tinta); background: var(--tinta); color: var(--leche); }
+
+.btn-texto {
+    background: none;
+    border: 0;
+    color: var(--tinta-suave);
+    padding-inline: .5rem;
+}
+.btn-texto:hover { color: var(--fresa-2); }
+
+.btn-whatsapp { background: #1F8F4E; color: #fff; border: 0; }
+.btn-whatsapp:hover { background: #18723E; color: #fff; transform: translateY(-2px); }
+
+.btn.is-loading { pointer-events: none; opacity: .85; }
+.btn.is-loading::before {
+    content: "";
+    width: 1em;
+    height: 1em;
+    border-radius: 50%;
+    border: 2px solid currentColor;
+    border-right-color: transparent;
+    animation: girar .7s linear infinite;
+}
+
+@keyframes girar { to { transform: rotate(360deg); } }
+
+/* Selector de cantidad */
+.stepper {
+    display: inline-flex;
+    align-items: center;
+    border: 1.5px solid var(--linea);
+    border-radius: var(--r-pill);
+    background: var(--superficie);
+    overflow: hidden;
+}
+
+.stepper button {
+    width: 36px;
+    height: 36px;
+    border: 0;
+    background: none;
+    color: var(--tinta);
+    display: grid;
+    place-items: center;
+    transition: background .2s;
+}
+
+.stepper button:hover { background: var(--leche); }
+.stepper button:disabled { color: var(--tinta-tenue); background: none; }
+
+.stepper output,
+.stepper span {
+    min-width: 2.2ch;
+    text-align: center;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+}
+
+.stepper-lg button { width: 46px; height: 46px; font-size: 1.1rem; }
+.stepper-lg output { min-width: 3ch; font-size: 1.1rem; }
+
+/* ==========================================================================
+   Formularios
+   ========================================================================== */
+.form-control,
+.form-select {
+    border-radius: var(--r-input);
+    border: 1.5px solid var(--linea-fuerte);
+    padding: .75rem .95rem;
+    background-color: var(--superficie);
+    color: var(--tinta);
+    transition: border-color .2s, box-shadow .2s;
+}
+
+.form-control::placeholder { color: var(--tinta-tenue); }
+
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--hoja);
+    box-shadow: 0 0 0 4px rgba(47, 107, 62, .14);
+}
+
+.form-control.is-invalid,
+.form-select.is-invalid { border-color: var(--fresa); background-image: none; padding-right: .95rem; }
+.form-control.is-invalid:focus { box-shadow: 0 0 0 4px rgba(212, 42, 63, .14); }
+.invalid-feedback { color: var(--fresa-2); font-size: .88rem; }
+
+.form-label { font-weight: 600; font-size: .95rem; margin-bottom: .4rem; }
+.form-label .opcional { font-weight: 400; color: var(--tinta-tenue); }
+.form-text { color: var(--tinta-tenue); }
+
+/* Opciones en tarjeta (métodos de pago, etc.) */
+.opciones { display: grid; gap: .75rem; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+
+.opcion { position: relative; }
+
+.opcion input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.opcion label {
+    display: flex;
+    gap: .9rem;
+    align-items: flex-start;
+    height: 100%;
+    padding: 1rem 1.1rem;
+    border: 1.5px solid var(--linea);
+    border-radius: var(--r-md);
+    background: var(--superficie);
+    cursor: pointer;
+    transition: border-color .2s, box-shadow .2s, background .2s;
+}
+
+.opcion label:hover { border-color: var(--linea-fuerte); }
+
+.opcion .opcion-icono {
+    flex: none;
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    display: grid;
+    place-items: center;
+    background: var(--leche);
+    color: var(--tinta);
+    font-size: 1.2rem;
+    transition: background .2s, color .2s;
+}
+
+.opcion strong { display: block; font-weight: 600; line-height: 1.25; }
+.opcion small { display: block; color: var(--tinta-suave); line-height: 1.35; margin-top: .15rem; }
+
+.opcion input:checked + label {
+    border-color: var(--hoja);
+    background: rgba(47, 107, 62, .04);
+    box-shadow: 0 0 0 3px rgba(47, 107, 62, .12);
+}
+
+.opcion input:checked + label .opcion-icono { background: var(--hoja); color: #fff; }
+.opcion input:focus-visible + label { outline: 3px solid var(--hoja); outline-offset: 2px; }
+.opciones.is-invalid .opcion label { border-color: rgba(212, 42, 63, .5); }
+
+/* Vaciar carrito: visible pero secundario; se vuelve rojo al apuntarlo */
+.btn-vaciar {
+    background: transparent;
+    color: var(--fresa);
+    border: 1.5px solid color-mix(in srgb, var(--fresa) 40%, transparent);
+}
+
+.btn-vaciar:hover,
+.btn-vaciar:focus-visible {
+    background: var(--fresa);
+    border-color: var(--fresa);
+    color: #fff;
+}

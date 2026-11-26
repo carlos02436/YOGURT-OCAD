@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="ocad-base" content="../">
+    <title>Carrito y pago · Yogurt Ocad</title>
+    <meta name="description" content="Revisa tu pedido de Yogurt Ocad, escribe tus datos de entrega y elige cómo pagar.">
+    <meta name="theme-color" content="#F7F2E9">
+    <meta name="color-scheme" content="light dark">
+    <!-- Tema claro/oscuro: se aplica antes de pintar para evitar parpadeos -->
+    <script>(function(){var d=document.documentElement,t;try{t=localStorage.getItem('ocad-tema')}catch(e){}if(t!=='claro'&&t!=='oscuro'){t=matchMedia('(prefers-color-scheme: dark)').matches?'oscuro':'claro'}d.setAttribute('data-theme',t);d.setAttribute('data-bs-theme',t==='oscuro'?'dark':'light')})();</script>
+    <meta name="robots" content="noindex">
+    <link rel="icon" href="../assets/img/logo.png">
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,400..700,100&family=Outfit:wght@400;500;600;700&display=swap">
+
+    <link rel="stylesheet" href="../assets/css/main.css">
+    <link rel="stylesheet" href="../assets/css/pages/cart.css">
+</head>
+
+<body data-page="carrito">
+    <div id="layout-header"></div>
+    <script src="../assets/js/core/config.js"></script>
+    <script src="../assets/js/core/utils.js"></script>
+    <script src="../assets/js/core/api.js"></script>
+    <script src="../assets/js/core/catalog.js"></script>
+    <script src="../assets/js/core/store.js"></script>
+    <script src="../assets/js/core/ui.js"></script>
+    <script src="../assets/js/core/effects3d.js"></script>
+    <script src="../assets/js/core/layout.js"></script>
+
+    <main id="contenido" class="site-main">
+        <div class="container">
+            <header class="pagina-cabecera">
+                <nav class="migas" aria-label="Ruta">
+                    <a href="../index.html">Inicio</a>
+                    <i class="bi bi-chevron-right" aria-hidden="true"></i>
+                    <span aria-current="page">Carrito y pago</span>
+                </nav>
+                <h1>Tu pedido</h1>
+                <p>Revisa los productos, escribe tus datos de entrega y elige cómo pagar.</p>
+            </header>
+
+            <div id="carrito">
+                <!-- Carrito vacío -->
+                <div class="carrito-vacio" data-vacio hidden>
+                    <div class="vacio-icono"><i class="bi bi-bag"></i></div>
+                    <h2>Tu carrito está vacío</h2>
+                    <p>Elige tus sabores favoritos y vuelve aquí para pagar. Todos vienen en presentación de 1
+                        litro.</p>
+                    <a href="../index.html#sabores" class="btn btn-primario btn-lg">Ver sabores</a>
+                </div>
+
+                <!-- Checkout -->
+                <div data-checkout hidden>
+                    <ol class="pasos-checkout" aria-label="Progreso del pedido">
+                        <li data-paso="productos"><span>Productos</span></li>
+                        <li data-paso="entrega"><span>Entrega</span></li>
+                        <li data-paso="pago"><span>Pago</span></li>
+                    </ol>
+
+                    <div class="checkout">
+                        <div>
+                            <!-- 1. Productos -->
+                            <section class="bloque" aria-labelledby="titulo-productos">
+                                <div class="bloque-titulo">
+                                    <h2 id="titulo-productos">Productos</h2>
+                                    <button type="button" class="btn btn-sm btn-vaciar" data-vaciar-carrito>
+                                        <i class="bi bi-trash3" aria-hidden="true"></i> Vaciar carrito
+                                    </button>
+                                </div>
+                                <ul class="items" data-items></ul>
+                            </section>
+
+                            <!-- Sugerencias -->
+                            <section class="bloque" data-sugerencias-bloque aria-labelledby="titulo-sugerencias">
+                                <div class="bloque-titulo">
+                                    <h2 id="titulo-sugerencias">¿Le sumas otro sabor?</h2>
+                                </div>
+                                <div class="sugerencias" data-sugerencias></div>
+                            </section>
+
+                            <form id="form-pedido" novalidate>
+                                <!-- 2. Entrega -->
+                                <section class="bloque" aria-labelledby="titulo-entrega">
+                                    <div class="bloque-titulo">
+                                        <h2 id="titulo-entrega">Datos de entrega</h2>
+                                    </div>
+                                    <div class="row g-3">
+                                        <div class="col-md-6">
+                                            <label for="nombre" class="form-label">Nombre completo</label>
+                                            <input type="text" class="form-control" id="nombre" name="nombre"
+                                                autocomplete="name" minlength="3" maxlength="120" required>
+                                            <div class="invalid-feedback">Escribe tu nombre completo.</div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <label for="telefono" class="form-label">Celular</label>
+                                            <input type="tel" class="form-control" id="telefono" name="telefono"
+                                                autocomplete="tel" inputmode="numeric" placeholder="3001234567"
+                                                pattern="[0-9 +]{7,18}" maxlength="18" required>
+                                            <div class="invalid-feedback">Escribe un celular válido, solo números.</div>
+                                        </div>
+                                        <div class="col-12">
+                                            <label for="direccion" class="form-label">Dirección de entrega</label>
+                                            <input type="text" class="form-control" id="direccion" name="direccion"
+                                                autocomplete="street-address" minlength="6" maxlength="255"
+                                                placeholder="Calle, número y barrio" required>
+                                            <div class="invalid-feedback">Escribe la dirección completa.</div>
+                                        </div>
+                                        <div class="col-12">
+                                            <label for="notas" class="form-label">Indicaciones <span class="opcional">(opcional)</span></label>
+                                            <textarea class="form-control" id="notas" name="notas" rows="2" maxlength="500"
+                                                placeholder="Apartamento, torre, a quién entregar, horario preferido…"></textarea>
+                                        </div>
+                                    </div>
+                                </section>
+
+                                <!-- 3. Pago -->
+                                <section class="bloque" aria-labelledby="titulo-pago">
+                                    <div class="bloque-titulo">
+                                        <h2 id="titulo-pago">Método de pago</h2>
+                                    </div>
+                                    <div class="opciones" role="radiogroup" aria-labelledby="titulo-pago" data-metodos>
+                                        <div class="opcion">
+                                            <input type="radio" name="metodoPago" id="pago-efectivo" value="efectivo" required>
+                                            <label for="pago-efectivo">
+                                                <span class="opcion-icono"><i class="bi bi-cash-stack"></i></span>
+                                                <span><strong>Efectivo</strong><small>Pagas al recibir el pedido.</small></span>
+                                            </label>
+                                        </div>
+                                        <div class="opcion">
+                                            <input type="radio" name="metodoPago" id="pago-nequi" value="nequi">
+                                            <label for="pago-nequi">
+                                                <span class="opcion-icono"><i class="bi bi-phone"></i></span>
+                                                <span><strong>Nequi</strong><small>Transferencia desde la app.</small></span>
+                                            </label>
+                                        </div>
+                                        <div class="opcion">
+                                            <input type="radio" name="metodoPago" id="pago-daviplata" value="daviplata">
+                                            <label for="pago-daviplata">
+                                                <span class="opcion-icono"><i class="bi bi-wallet2"></i></span>
+                                                <span><strong>Daviplata</strong><small>Daviplata o Davivienda.</small></span>
+                                            </label>
+                                        </div>
+                                        <div class="opcion">
+                                            <input type="radio" name="metodoPago" id="pago-tarjeta" value="tarjeta">
+                                            <label for="pago-tarjeta">
+                                                <span class="opcion-icono"><i class="bi bi-credit-card"></i></span>
+                                                <span><strong>Tarjeta</strong><small>Débito o crédito.</small></span>
+                                            </label>
+                                        </div>
+                                    </div>
+                                    <div class="error-pago" data-error-pago hidden>Elige cómo quieres pagar.</div>
+                                    <div class="detalle-pago" data-detalle-pago hidden></div>
+                                </section>
+                            </form>
+                        </div>
+
+                        <!-- Resumen -->
+                        <aside class="resumen" aria-labelledby="titulo-resumen">
+                            <h2 id="titulo-resumen">Resumen</h2>
+                            <div class="linea"><span data-resumen-cantidad>Productos</span><span data-subtotal>$0</span></div>
+                            <div class="linea"><span>Envío</span><span data-envio>$0</span></div>
+                            <div class="total-linea"><span>Total</span><strong data-total>$0</strong></div>
+                            <button type="submit" form="form-pedido" class="btn btn-primario btn-lg w-100" data-confirmar>
+                                Revisar y confirmar
+                            </button>
+                            <p class="aviso-pago">Antes de enviar verás el resumen completo.</p>
+                            <button type="button" class="btn btn-sm btn-vaciar w-100 mt-3" data-vaciar-carrito>
+                                <i class="bi bi-trash3" aria-hidden="true"></i> Vaciar carrito
+                            </button>
+                            <ul class="garantias">
+                                <li><i class="bi bi-snow"></i>Lo llevamos refrigerado hasta tu puerta.</li>
+                                <li><i class="bi bi-whatsapp"></i>Te confirmamos la entrega por WhatsApp.</li>
+                                <li><i class="bi bi-upc-scan"></i>Recibes un código para seguir tu pedido.</li>
+                            </ul>
+                        </aside>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <div id="layout-footer"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../assets/js/pages/carrito.js"></script>
+</body>
+
+</html>

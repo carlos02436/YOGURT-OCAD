@@ -1,0 +1,10 @@
+# Configuración local con credenciales
+backend/config/config.local.php
+
+# Sistema y editores
+.DS_Store
+Thumbs.db
+*.log
+
+# Ajustes personales de Claude Code
+.claude/settings.local.json
